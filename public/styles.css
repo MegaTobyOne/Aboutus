@@ -1,0 +1,86 @@
+:root {
+  color-scheme: light;
+  font: 112.5%/1.5 system-ui, sans-serif;
+  color: #162a24;
+  background: #edf4ee;
+  --accent: #205942;
+  --line: #c6d6cc;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+main {
+  width: min(100% - 2rem, 52rem);
+  margin: clamp(1rem, 5vw, 4rem) auto;
+  padding: clamp(1rem, 5vw, 3rem);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+}
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand { margin: 0; font-size: 1.45rem; font-weight: 800; }
+.brand span, .step { color: var(--accent); }
+.badge, .roster li { background: #edf4ee; padding: .3rem .7rem; border-radius: .65rem; }
+.badge { margin: 0; font-size: .85rem; }
+.step { margin: 1.5rem 0 .4rem; font-size: .85rem; font-weight: 750; text-transform: uppercase; }
+h1 { margin: 0; font-size: clamp(1.9rem, 6vw, 3.25rem); line-height: 1.1; }
+.intro { max-width: 60ch; }
+
+label { display: block; font-weight: 650; }
+input, textarea, select, button { font: inherit; }
+input:not([type="checkbox"]), textarea, select {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  margin: .25rem 0 1rem;
+  padding: .55rem .7rem;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #718a7e;
+  border-radius: .5rem;
+}
+
+textarea { resize: vertical; }
+.consent { display: flex; align-items: baseline; gap: .5rem; margin-bottom: 1rem; }
+button {
+  padding: .65rem 1rem;
+  color: #fff;
+  background: var(--accent);
+  border: 1px solid transparent;
+  border-radius: .5rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { background: #15422f; }
+:focus-visible { outline: 3px solid #8e540a; outline-offset: 3px; }
+
+.roster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: 0;
+  list-style: none;
+}
+.roster li, .fact label { overflow-wrap: anywhere; }
+.fact {
+  margin-bottom: .75rem;
+  padding: .85rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+}
+.fact select { margin-bottom: 0; }
+.scores { padding-left: 1.6rem; font-size: 1.2rem; }
+.scores li { padding: .35rem; border-bottom: 1px solid var(--line); }
+.note { padding: .8rem; background: #edf4ee; border-radius: .5rem; }

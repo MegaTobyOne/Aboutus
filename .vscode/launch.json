@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Aboutus: Start local demo",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/server.mjs",
+      "cwd": "${workspaceFolder}",
+      "skipFiles": ["<node_internals>/**"],
+      "serverReadyAction": {
+        "pattern": "Aboutus ready at (http://127\\.0\\.0\\.1:[0-9]+)",
+        "action": "openExternally",
+        "uriFormat": "%s"
+      }
+    },
+    {
+      "name": "Aboutus: Debug scoring tests",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/test/scoring.test.mjs",
+      "cwd": "${workspaceFolder}",
+      "skipFiles": ["<node_internals>/**"]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aboutus | The team guessing game</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="masthead">
+        <p class="brand">Aboutus<span>.</span></p>
+        <p class="badge">Local demo</p>
+      </header>
+
+      <section id="join" aria-labelledby="join-title">
+        <p class="step">01 / Join the round</p>
+        <h1 id="join-title" tabindex="-1">Get to know your team.</h1>
+        <p class="intro">Share one fact about yourself, then guess which fact belongs to each of three sample teammates.</p>
+        <form id="join-form">
+          <label for="player-name">Display name</label>
+          <input id="player-name" name="name" maxlength="32" required placeholder="e.g. Taylor">
+          <label for="player-fact">One fact about you</label>
+          <textarea id="player-fact" name="fact" maxlength="180" rows="3" required placeholder="e.g. I make my own pasta."></textarea>
+          <label for="avatar">Choose an avatar</label>
+          <select id="avatar" name="avatar">
+            <option value="&#127793;">Sprout</option>
+            <option value="&#127754;">Wave</option>
+            <option value="&#11088;">Star</option>
+          </select>
+          <label class="consent"><input type="checkbox" required> I agree to share my fact in this round.</label>
+          <button type="submit">Start matching</button>
+        </form>
+      </section>
+
+      <section id="match" aria-labelledby="match-title" hidden>
+        <p class="step">02 / Match the facts</p>
+        <h1 id="match-title" tabindex="-1">Who shared each fact?</h1>
+        <p class="intro">Pick a teammate for every fact, including your own. There is no timer, and you can pick the same person more than once.</p>
+        <ul id="roster" class="roster" aria-label="Round participants"></ul>
+        <form id="match-form">
+          <div id="facts"></div>
+          <button type="submit">See group results</button>
+        </form>
+      </section>
+
+      <section id="results" aria-labelledby="results-title" hidden>
+        <p class="step">03 / Group results</p>
+        <h1 id="results-title" tabindex="-1">See how the group did.</h1>
+        <p class="intro">Scores are listed from most to fewest correct matches. This demo includes three simulated scores.</p>
+        <ol id="scores" class="scores" aria-label="Anonymous scores"></ol>
+        <p id="baseline" class="note"></p>
+        <p>Every missed match is a chance to learn something new about a teammate.</p>
+        <button id="restart" type="button">Start a new round</button>
+      </section>
+    </main>
+  </body>
+</html>
