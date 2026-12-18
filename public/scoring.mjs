@@ -1,7 +1,6 @@
-export function scoreRound(facts, guesses) {
-  return facts.filter((fact, index) => fact.owner === guesses[index]).length;
-}
-
-export function groupScores(playerScore, sampleScores) {
-  return [playerScore, ...sampleScores].sort((a, b) => b - a);
+export function rankFacts(facts, ballots) {
+  return facts.map(({ owner }, index) => ({
+    index,
+    correct: ballots.filter((guesses) => guesses[index] === owner).length,
+  })).sort((a, b) => b.correct - a.correct);
 }

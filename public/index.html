@@ -9,52 +9,67 @@
     <script type="module" src="/app.js"></script>
   </head>
   <body>
-    <main>
+    <div class="console">
       <header class="masthead">
-        <p class="brand">Aboutus<span>.</span></p>
-        <p class="badge">Local demo</p>
+        <p class="brand"><span class="brand-mark" aria-hidden="true">A</span> Aboutus</p>
+        <p class="badge">Practice room</p>
       </header>
 
-      <section id="join" aria-labelledby="join-title">
-        <p class="step">01 / Join the round</p>
-        <h1 id="join-title" tabindex="-1">Get to know your team.</h1>
-        <p class="intro">Share one fact about yourself, then guess which fact belongs to each of three sample teammates.</p>
-        <form id="join-form">
-          <label for="player-name">Display name</label>
-          <input id="player-name" name="name" maxlength="32" required placeholder="e.g. Taylor">
-          <label for="player-fact">One fact about you</label>
-          <textarea id="player-fact" name="fact" maxlength="180" rows="3" required placeholder="e.g. I make my own pasta."></textarea>
-          <label for="avatar">Choose an avatar</label>
-          <select id="avatar" name="avatar">
-            <option value="&#127793;">Sprout</option>
-            <option value="&#127754;">Wave</option>
-            <option value="&#11088;">Star</option>
-          </select>
-          <label class="consent"><input type="checkbox" required> I agree to share my fact in this round.</label>
-          <button type="submit">Start matching</button>
-        </form>
-      </section>
+      <aside class="round-track" aria-labelledby="round-label">
+        <h2 id="round-label">Round track</h2>
+        <ol>
+          <li data-stage="join" aria-current="step"><span>01</span> Check in</li>
+          <li data-stage="match"><span>02</span> Match facts</li>
+          <li data-stage="results"><span>03</span> Results</li>
+        </ol>
+      </aside>
 
-      <section id="match" aria-labelledby="match-title" hidden>
-        <p class="step">02 / Match the facts</p>
-        <h1 id="match-title" tabindex="-1">Who shared each fact?</h1>
-        <p class="intro">Pick a teammate for every fact, including your own. There is no timer, and you can pick the same person more than once.</p>
-        <ul id="roster" class="roster" aria-label="Round participants"></ul>
-        <form id="match-form">
-          <div id="facts"></div>
-          <button type="submit">See group results</button>
-        </form>
-      </section>
+      <main>
+        <section id="join" aria-labelledby="join-title">
+          <div class="check-in-intro">
+            <p class="check-in-step">01 / Check in</p>
+            <h1 id="join-title" tabindex="-1">One fact. <span>Who said it?</span></h1>
+            <p class="check-in-description">Share one fact, then match the others to three sample teammates.</p>
+          </div>
+          <div class="check-in-form">
+            <form id="join-form">
+              <label for="player-name">Display name</label>
+              <input id="player-name" name="name" maxlength="32" autocomplete="nickname" required placeholder="e.g. Taylor">
+              <label for="player-fact">One fact about you</label>
+              <textarea id="player-fact" name="fact" maxlength="180" rows="3" aria-describedby="fact-hint" required placeholder="e.g. I make my own pasta."></textarea>
+              <p id="fact-hint">Your name won't appear beside your fact.</p>
+              <fieldset class="avatar-picker">
+                <legend>Choose an avatar</legend>
+                <label><input type="radio" name="avatar" value="&#127793;" checked><span><span aria-hidden="true">&#127793;</span> Sprout</span></label>
+                <label><input type="radio" name="avatar" value="&#127754;"><span><span aria-hidden="true">&#127754;</span> Wave</span></label>
+                <label><input type="radio" name="avatar" value="&#11088;"><span><span aria-hidden="true">&#11088;</span> Star</span></label>
+              </fieldset>
+              <button type="submit">Start matching <span aria-hidden="true">&rarr;</span></button>
+            </form>
+          </div>
+        </section>
 
-      <section id="results" aria-labelledby="results-title" hidden>
-        <p class="step">03 / Group results</p>
-        <h1 id="results-title" tabindex="-1">See how the group did.</h1>
-        <p class="intro">Scores are listed from most to fewest correct matches. This demo includes three simulated scores.</p>
-        <ol id="scores" class="scores" aria-label="Anonymous scores"></ol>
-        <p id="baseline" class="note"></p>
-        <p>Every missed match is a chance to learn something new about a teammate.</p>
-        <button id="restart" type="button">Start a new round</button>
-      </section>
-    </main>
+        <section id="match" aria-labelledby="match-title" hidden>
+          <h1 id="match-title" tabindex="-1">Match the facts</h1>
+          <p id="match-help" class="intro">Drag names onto facts, or select a name and then a slot. Drag a placed name to move or swap it, or select its slot to return it to the roster.</p>
+          <p id="results-help" class="intro" hidden>Facts are ranked by how many people matched them correctly. Practice results include three simulated ballots.</p>
+          <div id="name-tray" class="panel-strip">
+            <p id="tray-label">Available names</p>
+            <ul id="roster" class="roster" aria-labelledby="tray-label"></ul>
+          </div>
+          <form id="match-form">
+            <div id="facts"></div>
+            <div id="match-controls" class="controls">
+              <p id="match-progress" role="status"></p>
+              <button type="submit" disabled>Finalise and see group results</button>
+            </div>
+          </form>
+          <div id="results-controls" class="controls" hidden>
+            <p>Use a missed match to start a conversation.</p>
+            <button id="restart" type="button">Start a new round</button>
+          </div>
+        </section>
+      </main>
+    </div>
   </body>
 </html>

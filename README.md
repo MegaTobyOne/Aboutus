@@ -1,6 +1,8 @@
 # Aboutus
 
-Aboutus is a team guessing game. This first local prototype lets one person join a round, share a fact, and play with three sample teammates. The anonymous group results include simulated teammate scores. The prototype does not connect players across browsers or save entries after a reload.
+Aboutus is a team guessing game. This local prototype opens on a full-screen check-in. Enter a display name and a fact, choose an avatar, then select **Start matching** to play with three sample teammates. Results appear on the matching board as per-fact counts, highest first, and include three simulated ballots. The prototype does not connect players across browsers or save entries after a reload.
+
+Drag names from the roster onto facts, or select a name and activate a fact's slot by tapping, clicking, or using the keyboard. Drag a placed name to move it to an empty slot or swap two names. You can also select a filled slot to return its name to the roster. Matches stay editable until you select **Finalise and see group results**.
 
 ## Run and debug locally
 
@@ -15,7 +17,7 @@ From a terminal, run the demo or tests with:
 ```sh
 node server.mjs
 node --test
-node --test --test-name-pattern="repeated-teammate baseline" test/scoring.test.mjs
+node --test --test-name-pattern="ranks facts" test/scoring.test.mjs
 ```
 
 The demo serves the files in [public/](./public/) over loopback. Browser checks can use the workspace [Playwright MCP configuration](./.vscode/mcp.json), which uses WebKit rather than Safari itself.

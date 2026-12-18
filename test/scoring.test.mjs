@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { groupScores, scoreRound } from '../public/scoring.mjs';
+import { rankFacts } from '../public/scoring.mjs';
 
 const facts = [
   { owner: 'casey' },
@@ -9,15 +9,25 @@ const facts = [
   { owner: 'alex' },
 ];
 
-test('scores a perfect round in displayed fact order', () => {
-  assert.equal(scoreRound(facts, ['casey', 'you', 'morgan', 'alex']), 4);
+test('ranks facts by correct group matches, including zero and ties', () => {
+  const ballots = [
+    ['morgan', 'you', 'casey', 'alex'],
+    ['morgan', 'you', 'alex', 'casey'],
+    ['alex', 'you', 'morgan', 'casey'],
+  ];
+  assert.deepEqual(rankFacts(facts, ballots), [
+    { index: 1, correct: 3 },
+    { index: 2, correct: 1 },
+    { index: 3, correct: 1 },
+    { index: 0, correct: 0 },
+  ]);
 });
 
-test('counts the own-fact and repeated-teammate baseline', () => {
-  assert.equal(scoreRound(facts, ['casey', 'you', 'casey', 'casey']), 2);
-  assert.equal(scoreRound(facts, ['you', 'you', 'you', 'you']), 1);
-});
-
-test('returns only descending scores and preserves ties', () => {
-  assert.deepEqual(groupScores(2, [1, 3, 2]), [3, 2, 2, 1]);
+test('counts each correct match in a perfect ballot', () => {
+  assert.deepEqual(rankFacts(facts, [['casey', 'you', 'morgan', 'alex']]), [
+    { index: 0, correct: 1 },
+    { index: 1, correct: 1 },
+    { index: 2, correct: 1 },
+    { index: 3, correct: 1 },
+  ]);
 });
